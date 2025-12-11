@@ -22,6 +22,15 @@
 	<link rel="stylesheet" href="css/flaticon.css">
 	<link rel="stylesheet" href="css/icomoon.css">
 	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+	<meta name="description" content="Rupesh Baral - Finance & Accounting Professional. MBA in Finance, Intuit Certified QuickBooks ProAdvisor offering bookkeeping, FP&A, and financial consulting services.">
+	<meta name="keywords" content="QuickBooks ProAdvisor, Bookkeeping, FP&A, Financial Analysis, Accounting Services">
+	<meta name="author" content="Rupesh Baral">
+	<meta property="og:title" content="Rupesh Baral - Finance & Accounting Professional">
+	<meta property="og:description" content="MBA Finance | QuickBooks ProAdvisor | FP&A Specialist">
+	<meta property="og:image" content="images/rupsprofile.png">
+	<meta property="og:url" content="https://rupsfinance.com">
 
 	<style>
 		/*======================================
@@ -108,13 +117,334 @@
 		.zoom-effect:hover {
 			transform: scale(1.1);
 		}
+		#services-section {
+	background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+	position: relative;
+	overflow: hidden;
+}
+
+	#services-section::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: 
+			radial-gradient(circle at 20% 50%, rgba(255, 189, 57, 0.03) 0%, transparent 50%),
+			radial-gradient(circle at 80% 80%, rgba(255, 189, 57, 0.03) 0%, transparent 50%);
+		pointer-events: none;
+		animation: backgroundPulse 15s ease-in-out infinite;
+	}
+
+	@keyframes backgroundPulse {
+		0%, 100% { opacity: 0.5; }
+		50% { opacity: 1; }
+	}
+
+	/* Animated subtitle */
+	.services-subtitle {
+		color: #ffbd39;
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 3px;
+		text-transform: uppercase;
+		margin-bottom: 15px;
+		display: inline-block;
+		position: relative;
+	}
+
+	.services-subtitle::before,
+	.services-subtitle::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		width: 40px;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, #ffbd39);
+	}
+
+	.services-subtitle::before {
+		right: 110%;
+	}
+
+	.services-subtitle::after {
+		left: 110%;
+		background: linear-gradient(90deg, #ffbd39, transparent);
+	}
+
+	/* Enhanced Service Cards */
+	.services-wrap {
+		background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+		padding: 50px 35px;
+		border-radius: 20px;
+		transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		margin-bottom: 30px;
+		height: 100%;
+		border: 1px solid rgba(255, 189, 57, 0.1);
+		position: relative;
+		overflow: hidden;
+		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+	}
+
+	/* Animated gradient sweep on hover */
+	.services-wrap::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -100%;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(90deg, transparent, rgba(255, 189, 57, 0.08), transparent);
+		transition: left 0.7s ease;
+	}
+
+	.services-wrap:hover::before {
+		left: 100%;
+	}
+
+	/* Glowing border effect on hover */
+	.services-wrap::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		border-radius: 20px;
+		padding: 2px;
+		background: linear-gradient(135deg, #ffbd39, #ff9500, #ffbd39);
+		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+		opacity: 0;
+		transition: opacity 0.5s ease;
+	}
+
+	.services-wrap:hover::after {
+		opacity: 1;
+	}
+
+	.services-wrap:hover {
+		background: linear-gradient(135deg, #212121 0%, #1a1a1a 100%);
+		transform: translateY(-15px) scale(1.02);
+		box-shadow: 
+			0 25px 60px rgba(0, 0, 0, 0.6),
+			0 0 50px rgba(255, 189, 57, 0.2);
+		border-color: rgba(255, 189, 57, 0.4);
+	}
+
+	/* Premium Icon Styling with animations */
+	.services-wrap .icon {
+		width: 100px;
+		height: 100px;
+		background: linear-gradient(135deg, #ffbd39 0%, #ff9500 100%);
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0 auto 30px;
+		font-size: 40px;
+		color: #000;
+		transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+		position: relative;
+		box-shadow: 0 10px 30px rgba(255, 189, 57, 0.3);
+	}
+
+	/* Pulsing ring effect */
+	.services-wrap .icon::before {
+		content: '';
+		position: absolute;
+		top: -8px;
+		left: -8px;
+		right: -8px;
+		bottom: -8px;
+		border-radius: 50%;
+		border: 2px solid #ffbd39;
+		opacity: 0;
+		animation: iconPulse 2.5s ease-in-out infinite;
+	}
+
+	@keyframes iconPulse {
+		0%, 100% {
+			transform: scale(1);
+			opacity: 0;
+		}
+		50% {
+			transform: scale(1.15);
+			opacity: 0.6;
+		}
+	}
+
+	.services-wrap:hover .icon {
+		transform: rotateY(360deg) scale(1.15);
+		box-shadow: 
+			0 20px 50px rgba(255, 189, 57, 0.6),
+			0 0 40px rgba(255, 189, 57, 0.4);
+	}
+
+	.services-wrap:hover .icon::before {
+		animation: iconPulse 1.2s ease-in-out infinite;
+	}
+
+	/* Icon bounce animation on hover */
+	.services-wrap:hover .icon i {
+		animation: iconFloat 0.8s ease infinite;
+	}
+
+	@keyframes iconFloat {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-8px); }
+	}
+	html {
+	scroll-behavior: smooth;
+}
+	/* Enhanced Typography with animations */
+	.services-wrap h3 {
+		font-size: 23px;
+		font-weight: 700;
+		color: #ffffff;
+		margin-bottom: 20px;
+		text-align: center;
+		transition: all 0.4s ease;
+		position: relative;
+		padding-bottom: 18px;
+		letter-spacing: 0.5px;
+	}
+
+	/* Animated underline for titles */
+	.services-wrap h3::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 0;
+		height: 3px;
+		background: linear-gradient(90deg, transparent, #ffbd39, transparent);
+		transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		border-radius: 2px;
+	}
+
+	.services-wrap:hover h3::after {
+		width: 85%;
+	}
+
+	.services-wrap:hover h3 {
+		color: #ffbd39;
+		transform: scale(1.05);
+		letter-spacing: 1px;
+	}
+
+	.services-wrap p {
+		font-size: 15.5px;
+		color: #b3b3b3;
+		line-height: 2;
+		margin-bottom: 0;
+		text-align: center;
+		transition: all 0.3s ease;
+	}
+
+	.services-wrap:hover p {
+		color: #e0e0e0;
+		transform: scale(1.02);
+	}
+
+	/* Staggered fade-in animation for cards */
+	.service-card-1 { animation: fadeInScale 0.8s ease 0.1s backwards; }
+	.service-card-2 { animation: fadeInScale 0.8s ease 0.2s backwards; }
+	.service-card-3 { animation: fadeInScale 0.8s ease 0.3s backwards; }
+	.service-card-4 { animation: fadeInScale 0.8s ease 0.4s backwards; }
+	.service-card-5 { animation: fadeInScale 0.8s ease 0.5s backwards; }
+	.service-card-6 { animation: fadeInScale 0.8s ease 0.6s backwards; }
+
+	@keyframes fadeInScale {
+		from {
+			opacity: 0;
+			transform: scale(0.9) translateY(30px);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1) translateY(0);
+		}
+	}
+
+	/* Enhanced CTA Button */
+	.services-cta-btn {
+		background: linear-gradient(135deg, #ffbd39 0%, #ff9500 100%);
+		border: 2px solid transparent;
+		color: #000000;
+		font-weight: 700;
+		padding: 18px 50px;
+		border-radius: 50px;
+		text-decoration: none;
+		display: inline-block;
+		transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+		font-size: 17px;
+		position: relative;
+		overflow: hidden;
+		box-shadow: 0 10px 30px rgba(255, 189, 57, 0.3);
+		letter-spacing: 0.5px;
+	}
+
+	.services-cta-btn::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 0;
+		height: 0;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.3);
+		transform: translate(-50%, -50%);
+		transition: width 0.6s, height 0.6s;
+	}
+
+	.services-cta-btn:hover::before {
+		width: 300px;
+		height: 300px;
+	}
+
+	.services-cta-btn:hover {
+		background: transparent;
+		color: #ffbd39;
+		border-color: #ffbd39;
+		transform: translateY(-5px) scale(1.05);
+		box-shadow: 
+			0 20px 40px rgba(255, 189, 57, 0.4),
+			0 0 30px rgba(255, 189, 57, 0.2);
+	}
+
+	.services-cta-btn:active {
+		transform: translateY(-3px) scale(1.02);
+	}
+
+	/* Responsive adjustments */
+	@media (max-width: 768px) {
+		.services-wrap {
+			padding: 40px 25px;
+		}
+		
+		.services-wrap .icon {
+			width: 80px;
+			height: 80px;
+			font-size: 32px;
+		}
+		
+		.services-wrap h3 {
+			font-size: 20px;
+		}
+		
+		.services-subtitle::before,
+		.services-subtitle::after {
+			display: none;
+		}
+	}
 	</style>
 
 
 </head>
-
 <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-
 
 	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
 		<div class="container">
@@ -128,6 +458,7 @@
 				<ul class="navbar-nav nav ml-auto">
 					<li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
 					<li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
+					<li class="nav-item"><a href="#services-section" class="nav-link"><span>Services</span></a></li>
 					<li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
 					<li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
 					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
@@ -135,74 +466,101 @@
 			</div>
 		</div>
 	</nav>
-	<!-- This <br> breaks the Navigation Bar and Picture -->
+	
 	<br>
 	<br>
 	<br>
-	<section id="home-section" class="hero">
-		<div class="home-slider  owl-carousel">
-			<div class="slider-item ">
-				<div class="overlay"></div>
-				<div class="container">
-					<div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end"
-						data-scrollax-parent="true">
-						<div class="one-third js-fullheight order-md-last img"
-							style="background-image:url(images/rupsprofile.png);">
-							<div class="overlay"></div>
-						</div>
-						<div class="one-forth d-flex  align-items-center ftco-animate"
-							data-scrollax=" properties: { translateY: '70%' }">
-							<div class="text">
-								<span class="subheading">Your Growth.Your Savings. Our Success.</span>
-								<h1 class="mb-4 mt-3">Empowering business with clear, accurate financial insight to grow
-									with confidence and protect what they earn.</span></h1>
-
-								<!-- Element to contain animated typing -->
-								<span id="typing-animation"></span>
-
-								<script>
-
-									// Initialize the typing animation
-									const typingAnimationElement = document.getElementById('typing-animation');
-
-									// Create an array of typing text
-									const typingTexts = [
-										'By Rupesh Baral, MBA',
-										'Intuit Certified QuickBooks Oneline ProAdvisor & Bookkeeping Professional'
-									];
-
-									// Create a function to display the typing animation for a given text
-									function playTypingAnimation(text)
-									// Loop through each character and add it to the element
-									for (let i = 0; i < text.length; i++) {
-										setTimeout(() => {
-											typingAnimationElement.textContent += text[i];
-										}, i * 200); // Increase the delay to slow down the typing animation
+<section id="home-section" class="hero">
+	<div class="home-slider owl-carousel">
+		<div class="slider-item">
+			<div class="overlay"></div>
+			<div class="container">
+				<div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end"
+					data-scrollax-parent="true">
+					<div class="one-third js-fullheight order-md-last img"
+						style="background-image:url(images/rupsprofile.png); background-size: 70%; background-position: center right;">
+						<div class="overlay"></div>
+					</div>
+					<div class="one-forth d-flex align-items-center ftco-animate"
+						data-scrollax="properties: { translateY: '70%' }">
+						<div class="text" style="padding-right: 50px;">
+							<span class="subheading" style="color: #ffbd39; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 20px;">HELLO!</span>
+							
+							<h1 class="mb-4" style="font-size: 56px; font-weight: 800; line-height: 1.2; color: #ffffff; margin-bottom: 30px !important;">
+								I'm <span style="color: #ffbd39;">Rupesh Baral</span>
+							</h1>
+							
+							<!-- Typing Animation -->
+							<div style="margin: 25px 0 30px 0; min-height: 80px;">
+								<span id="typing-animation" style="font-size: 28px; font-weight: 600; color: #ffffff; display: block; position: relative;"></span>
+							</div>
+							
+							<script>
+								// Initialize the typing animation
+								const typingAnimationElement = document.getElementById('typing-animation');
+								// Create an array of typing text
+								const typingTexts = [
+									'FP&A Analyst',
+									'QuickBooks ProAdvisor',
+									'Bookkeeping Professional'
+								];
+								let textIndex = 0;
+								let charIndex = 0;
+								let isDeleting = false;
+								let typingDelay = 100;
+								function typeText() {
+									const currentText = typingTexts[textIndex];
+									
+									if (isDeleting) {
+										typingAnimationElement.textContent = currentText.substring(0, charIndex - 1);
+										charIndex--;
+										typingDelay = 50;
+									} else {
+										typingAnimationElement.textContent = currentText.substring(0, charIndex + 1);
+										charIndex++;
+										typingDelay = 100;
 									}
-
-									// Once the animation is complete, reset the text and start over
-									setTimeout(() => {
-										typingAnimationElement.textContent = '';
-										playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-									}, text.length * 200);
+									if (!isDeleting && charIndex === currentText.length) {
+										// Pause at end of text
+										typingDelay = 2000;
+										isDeleting = true;
+									} else if (isDeleting && charIndex === 0) {
+										isDeleting = false;
+										textIndex = (textIndex + 1) % typingTexts.length;
+										typingDelay = 500;
 									}
-
-									// Start the typing animation loop
-									playTypingAnimation(typingTexts[0]);
-
-								</script>
-
-								<br>
-								<br>
-
+									setTimeout(typeText, typingDelay);
+								}
+								// Start the typing animation
+								typeText();
+							</script>
+							
+							<!-- Motto -->
+							<div style="margin: 25px 0; padding: 20px 0; border-left: 4px solid #ffbd39; padding-left: 25px;">
+								<p style="font-size: 20px; font-weight: 600; color: #ffbd39; margin: 0; letter-spacing: 1px;">
+									Your Growth. Your Savings. Our Success.
+								</p>
+							</div>
+							
+							<p style="font-size: 17px; color: #b3b3b3; line-height: 1.8; max-width: 600px; margin-bottom: 35px;">
+								Empowering business with clear, accurate financial insight to grow with confidence and protect what they earn.
+							</p>
+							
+							<div style="margin-top: 35px;">
+								<a href="https://docs.google.com/forms/d/16QCy_T3B5dM5Uwy4ACmeu5HEyxHZN01Mux8qSSuEaRE" target="_blank" class="btn btn-primary py-3 px-5" style="background: linear-gradient(135deg, #ffbd39 0%, #ff9500 100%); border: none; border-radius: 50px; font-weight: 600; font-size: 16px; letter-spacing: 0.5px; color: #000000; transition: all 0.3s ease; text-decoration: none; display: inline-block;">
+									Get In Touch
+								</a>
+								<a href="#services-section" class="btn btn-outline-light py-3 px-5 ml-3" style="border: 2px solid #ffbd39; color: #ffbd39; border-radius: 50px; font-weight: 600; font-size: 16px; letter-spacing: 0.5px; background: transparent; transition: all 0.3s ease; text-decoration: none; display: inline-block;">
+									My Services
+								</a>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</section>
-
+	</div>
+</section>
 
 	<br>
 	<br>
@@ -320,6 +678,85 @@
 					</div>
 					<div>
 	</section>
+	<section class="ftco-section ftco-no-pb" id="services-section">
+	<div class="container">
+		<div class="row justify-content-center pb-5">
+			<div class="col-md-10 heading-section text-center ftco-animate">
+				<p class="services-subtitle">What I Offer</p>
+				<h2 class="mb-4">Services I Provide</h2>
+				<p>Comprehensive bookkeeping, financial reporting, and FP&A services designed to help small businesses maintain clean books, understand their numbers, and make confident decisions.</p>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-1">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-book"></i>
+					</div>
+					<h3>Bookkeeping & Month-End Close</h3>
+					<p>QuickBooks Online bookkeeping, bank reconciliations, payroll accounting, sales tax tracking, and complete month-end close procedures to keep your books accurate and current.</p>
+				</div>
+			</div>
+
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-2">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-broom"></i>
+					</div>
+					<h3>Cleanup & Catch-Up</h3>
+					<p>Fixing past-period errors, rebuilding account balances, reconciling historical transactions, and preparing clean books for tax filing or year-end reporting.</p>
+				</div>
+			</div>
+
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-3">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-chart-line"></i>
+					</div>
+					<h3>Financial Reporting & Dashboards</h3>
+					<p>Monthly P&L, Balance Sheet, Cash Flow statements, plus custom dashboards in Excel or Power BI to visualize your business performance and key metrics.</p>
+				</div>
+			</div>
+
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-4">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-calculator"></i>
+					</div>
+					<h3>Budgeting & Forecasting (FP&A)</h3>
+					<p>Annual budgets, rolling forecasts, cash-flow projections, and scenario planning to support strategic planning, growth initiatives, and informed decision-making.</p>
+				</div>
+			</div>
+
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-5">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-handshake"></i>
+					</div>
+					<h3>Ongoing Advisory Support</h3>
+					<p>Monthly review meetings to explain your financial results, discuss trends, answer questions, and provide practical guidance to support your business decisions.</p>
+				</div>
+			</div>
+
+			<div class="col-md-4 d-flex">
+				<div class="services-wrap service-card-6">
+					<div class="icon d-flex align-items-center justify-content-center">
+						<i class="fas fa-cogs"></i>
+					</div>
+					<h3>QuickBooks Setup & Training</h3>
+					<p>Complete QuickBooks Online implementation, chart of accounts design, workflow configuration, and team training to ensure your system works efficiently from day one.</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="row justify-content-center mt-5">
+			<div class="col-md-12 text-center ftco-animate">
+				<p><a href="https://docs.google.com/forms/d/16QCy_T3B5dM5Uwy4ACmeu5HEyxHZN01Mux8qSSuEaRE" class="services-cta-btn" target="_blank">Get Started - Request a Consultation</a></p>
+			</div>
+		</div>
+	</div>
+</section>
 	<!-- ✅ Projects + LinkedIn BETWEEN About and Resume -->
 	<div class="row mt-5">
 		<div class="col-12 text-center">
@@ -365,11 +802,7 @@
 					<!-- Disable Header 1  -->
 					<!-- <h1 class="big big-2">Resume</h1> -->
 					<h2 class="mb-4">Resume</h2>
-					<p>Finance Leader who builds high performing teams while driving data accuracy and
-						operational effeciency.Develop team members, automates work flows with Python/SQL,
-						and delivers board ready insights. Uncovered $2.1M in fraud, automated reporting
-						to save 70% analysis time, and reduced turnover by 75% through coaching. Combines
-						GAAP/GASB expertise with strategic thinking and people development.</p>
+					<p>Finance and accounting leader with an MBA in Finance and experience across GAAP/GASB, multi-fund government accounting, and $12–15M retail operations. Intuit Certified QBO ProAdvisor and Intuit Certified Bookkeeping Professional supporting small businesses through RupsFinance with clean books, strong reporting, and practical FP&A. Recognized for identifying $2.1M in financial risk, cutting analysis time by 70%, and empowering teams to reduce turnover by 75%.  </p>
 
 
 
@@ -519,7 +952,7 @@
 
 			<div class="row justify-content-center mt-5">
 				<div class="col-md-12 text-center ftco-animate">
-					<p><a href="Rupesh_FP&A_Resume.pdf" target="_blank" class="btn btn-primary py-4 px-5">View &
+					<p><a href="Rupesh_Resume.pdf" target="_blank" class="btn btn-primary py-4 px-5">View &
 							Download Resume </a></p>
 				</div>
 			</div>
@@ -631,7 +1064,7 @@
 				</div>
 		</div>
 	</section>
-
+	
 
 
 
@@ -679,7 +1112,7 @@
 							<span class="icon-globe"></span>
 						</div>
 						<h3 class="mb-4">Download Resume</h3>
-						<p><a href="Resume_Rupesh.pdf" download>resumelink</a></p>
+						<p><a href="Rupesh_Resume.pdf" download>resumelink</a></p>
 					</div>
 				</div>
 
@@ -720,9 +1153,8 @@
 
 					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 						Copyright &copy;
-						<script>document.write(new Date().getFullYear());</script> All rights reserved | This template
-						is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a
-							href="https://colorlib.com" target="_blank">Colorlib</a>
+						<script>document.write(new Date().getFullYear());</script> All rights reserved |  <i class="icon-heart color-danger" aria-hidden="true"></i>  <a
+							href="https://rupsfinance.com" target="_blank">Rupsfinace</a>
 						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 					</p>
 				</div>
