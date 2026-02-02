@@ -275,7 +275,326 @@
 			opacity: 0.6;
 		}
 	}
+	/* Project Section Styles - Dark Professional Theme */
+#project-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
 
+#project-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 189, 57, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 189, 57, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    animation: backgroundPulse 15s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Header styling for project section */
+#project-section .heading-section h2 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+#project-section .heading-section p {
+    color: #b3b3b3;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.project-card {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 189, 57, 0.1);
+    position: relative;
+}
+
+/* Animated gradient sweep on hover */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 189, 57, 0.08), transparent);
+    transition: left 0.7s ease;
+    z-index: 1;
+}
+
+.project-card:hover::before {
+    left: 100%;
+}
+
+/* Glowing border effect on hover */
+.project-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, #ffbd39, #ff9500, #ffbd39);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+.project-card:hover {
+    background: linear-gradient(135deg, #212121 0%, #1a1a1a 100%);
+    transform: translateY(-15px);
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(255, 189, 57, 0.2);
+    border-color: rgba(255, 189, 57, 0.4);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    display: block;
+    background: #0a0a0a;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: brightness(0.9);
+}
+
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+    transition: all 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.project-overlay::after {
+    content: '→';
+    font-size: 50px;
+    font-weight: 300;
+    color: #ffbd39;
+    opacity: 0;
+    transform: scale(0.5) translateX(-10px);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+    filter: brightness(0.4);
+}
+
+.project-card:hover .project-overlay {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.project-card:hover .project-overlay::after {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+}
+
+.project-content {
+    padding: 35px 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+.project-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.4;
+    transition: all 0.4s ease;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.project-title a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    position: relative;
+    display: inline-block;
+}
+
+/* Animated underline for titles */
+.project-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ffbd39, #ff9500);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+}
+
+.project-card:hover .project-title::after {
+    width: 60px;
+}
+
+.project-card:hover .project-title a {
+    color: #ffbd39;
+    transform: translateX(5px);
+}
+
+.project-description {
+    color: #b3b3b3;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+    flex-grow: 1;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .project-description {
+    color: #e0e0e0;
+}
+
+/* Staggered fade-in animation for cards */
+.ftco-animate .project-card {
+    animation: fadeInScale 0.8s ease backwards;
+}
+
+.row:nth-child(2) .col-md-4:nth-child(1) .project-card { animation-delay: 0.1s; }
+.row:nth-child(2) .col-md-4:nth-child(2) .project-card { animation-delay: 0.2s; }
+.row:nth-child(2) .col-md-4:nth-child(3) .project-card { animation-delay: 0.3s; }
+.row:nth-child(4) .col-md-4:nth-child(1) .project-card { animation-delay: 0.4s; }
+.row:nth-child(4) .col-md-4:nth-child(2) .project-card { animation-delay: 0.5s; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    #project-section {
+        padding: 80px 0;
+    }
+    
+    .project-image {
+        height: 260px;
+    }
+    
+    .project-content {
+        padding: 30px 25px;
+    }
+    
+    .project-title {
+        font-size: 1.35rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #project-section {
+        padding: 60px 0;
+    }
+    
+    .project-card {
+        margin-bottom: 30px;
+    }
+    
+    .project-image {
+        height: 240px;
+    }
+    
+    .project-content {
+        padding: 28px 22px;
+    }
+    
+    .project-title {
+        font-size: 1.25rem;
+        margin-bottom: 15px;
+    }
+    
+    .project-description {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 576px) {
+    #project-section {
+        padding: 50px 0;
+    }
+    
+    .project-image {
+        height: 220px;
+    }
+    
+    .project-content {
+        padding: 24px 20px;
+    }
+    
+    .project-title {
+        font-size: 1.2rem;
+    }
+    
+    .project-description {
+        font-size: 0.92rem;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-8px);
+    }
+}
 	.services-wrap:hover .icon {
 		transform: rotateY(360deg) scale(1.15);
 		box-shadow: 
@@ -459,7 +778,6 @@
 					<li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
 					<li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
 					<li class="nav-item"><a href="#services-section" class="nav-link"><span>Services</span></a></li>
-					<li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
 					<li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
 					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
 				</ul>
@@ -640,16 +958,9 @@
 									<!-- <h1 class="big">About</h1> -->
 									<h2 class="mb-4">About Me</h2>
 
-									<p> Finance Leader who builds high performing teams while driving data accuracy and
-										operational effeciency.
-										Develop team members, automates work flows with Python/SQL,and delivers board
-										ready
-										insights. Uncovered $2.1
-										M in fraud, automated reporting to save 70% analysis time, and reduced turnover
-										by
-										75% through coaching. Combines
-										GAAP/GASB expertise with strategic thinking and people development.
-
+									<p>Accounting and finance professional with experience in month-end close, financial reporting, account reconciliation, and analytical reporting across
+										private sector, government, and retail and real estate environments. Proven ability to translate financial data into decision ready insights using Excel
+										and Power BI.
 
 									</p>
 									<ul class="about-info mt-4 px-md-0 px-2">
@@ -794,135 +1105,70 @@
 
 
 
+	<!--
+<section class="ftco-section ftco-no-pb" id="resume-section">
+    <div class="container">
+        <div class="row justify-content-center pb-5">
+            <div class="col-md-10 heading-section text-center ftco-animate">
+                <h2 class="mb-4">Resume</h2>
+                <p>Finance and accounting leader with an MBA in Finance and experience across GAAP/GASB, multi-fund government accounting, and $12–15M retail operations. Intuit Certified QBO ProAdvisor and Intuit Certified Bookkeeping Professional supporting small businesses through RupsFinance with clean books, strong reporting, and practical FP&A. Recognized for identifying $2.1M in financial risk, cutting analysis time by 70%, and empowering teams to reduce turnover by 75%.</p>
+            </div>
+        </div>
 
-	<section class="ftco-section ftco-no-pb" id="resume-section">
-		<div class="container">
-			<div class="row justify-content-center pb-5">
-				<div class="col-md-10 heading-section text-center ftco-animate">
-					<!-- Disable Header 1  -->
-					<!-- <h1 class="big big-2">Resume</h1> -->
-					<h2 class="mb-4">Resume</h2>
-					<p>Finance and accounting leader with an MBA in Finance and experience across GAAP/GASB, multi-fund government accounting, and $12–15M retail operations. Intuit Certified QBO ProAdvisor and Intuit Certified Bookkeeping Professional supporting small businesses through RupsFinance with clean books, strong reporting, and practical FP&A. Recognized for identifying $2.1M in financial risk, cutting analysis time by 70%, and empowering teams to reduce turnover by 75%.  </p>
+        <div class="row">
+            <h1 class="big-4">Experience</h1>
+            <div class="underline"></div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="resume-wrap ftco-animate">
+                    <span class="date">2024- Present</span>
+                    <h2>Accountant</h2>
+                    <span class="position">Pinnacle Consulting Group LLC</span>
+                    <p class="mt-4">Pinnacle consulting is a Finance & Accounting and District Management of Metropolitan Districts.</p>
+                    <ul>
+                        <li>Lead property tax accounting for 20+ Metropolitan Districts, managing journal entries, reconciliations, and deposit verification to maintain fund-level accuracy and regulatory compliance.</li>
+                        <li>Deliver board-ready financial statements and data visualizations including Balance Sheets, Statements of Revenues/Expenditures, and Fund Balance reconciliations, presenting complex financial data in accessible formats for non-financial stakeholders.</li>
+                        <li>Automated Budget-to-Actuals reporting and forecasting models using Python and Power BI, reducing analysis time by 70% while creating interactive dashboards that track Fund Balance, Debt Coverage, and year-over-year performance trends.</li>
+                    </ul>
+                </div>
+            </div>
 
+            <div class="col-md-6">
+                <div class="resume-wrap ftco-animate">
+                    <span class="date">2021-2024</span>
+                    <h2>Senior Accounting Analyst</h2>
+                    <span class="position">Horne</span>
+                    <p class="mt-4">Horne is a Public and private Accounting Advisory service Firm.</p>
+                    <ul>
+                        <li>Led financial audits for federal disaster relief programs, identifying $2.1M in irregularities and preventing fraud while supporting over $65M in awarded assistance across multiple jurisdictions.</li>
+                        <li>Designed and executed SQL-based data verification protocols validating 15,000+ entries, improving allocation efficiency by 25% and reducing documentation errors by 35%.</li>
+                        <li>Developed financial data models and quality assurance frameworks that enhanced reporting accuracy by 30%, collaborating with program managers, legal counsel, and federal auditors to ensure GAAP compliance.</li>
+                        <li>Built automated SQL reporting systems and data visualizations that reduced manual reporting time by 50%, improving data transparency and enabling real-time decision-making for leadership teams.</li>
+                    </ul>
+                </div>
+            </div>
 
-
-
-				</div>
-			</div>
-
-			<div class="row">
-				<h1 class="big-4">Experience</h1>
-				<div class="underline"></div>
-			</div>
-			<br>
-			<!-- Resume Section Starts -->
-			<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2024- Present</span>
-						<h2>Accountant</h2>
-						<span class="position">Pinnacle Consulting Group LLC</span>
-						<p class="mt-4">Pinnacle consulting is a Finance & Accounting and District Managemnt of
-							Metropolitan Districts.
-						<ul>
-							<li>Lead property tax accounting for 20+ Metropolitan Districts, managing journal
-								entries, reconciliations, and deposit verification to maintain fund-level accuracy
-								and regulatory compliance.
-
-							</li>
-							<li>Deliver board-ready financial statements and data visualizations including
-								Balance Sheets, Statements of Revenues/Expenditures,and Fund Balance reconciliations,
-								presenting complex financial data in accessible formats for non-financial stakeholders.
-							</li>
-							<li>Deliver board-ready financial statements and data visualizations including Balance
-								Sheets,
-								Statements of Revenues/Expenditures,and Fund Balance reconciliations, presenting complex
-								financial data in accessible formats for non-financial stakeholders.
-							</li>
-							<li>Automated Budget-to-Actuals reporting and forecasting models using Python and Power BI,
-								reducing analysis time by 70% while creating interactive dashboards that track Fund
-								Balance,
-								Debt Coverage, and year-over-year performance trends.
-							</li>
-
-						</ul>
-						</p>
-					</div>
-
-				</div>
-				<!--  This one closed Horne Experience -->
-				<!-- Now Starts the UPS Franchise DBA Sections -->
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2021-2024</span>
-						<h2>Senior Accounting Analyst</h2>
-						<span class="position">Horne</span>
-						<p class="mt-4">Horne is a Public and private Accounting Advisory service Firm.
-						<ul>
-							<li>Led financial audits for federal disaster relief programs, identifying $2.1M
-								in irregularities and preventing fraud while supporting over $65M in awarded
-								assistance across multiple jurisdictions.
-							</li>
-							<li>Designed and executed SQL-based data verification protocols validating 15,000+
-								entries, improving allocation efficiency by 25%and reducing documentation errors
-								by 35%.
-							</li>
-							<li>Developed financial data models and quality assurance frameworks that enhanced
-								reporting accuracy by 30%, collaborating with program managers, legal counsel,
-								and federal auditors to ensure GAAP compliance.
-							</li>
-							<li>Built automated SQL reporting systems and data visualizations that reduced manual
-								reporting time by 50%, improving data transparency and enabling real time decision
-								making for leadership teams.
-
-							</li>
-							<li>Built automated SQL reporting systems and data visualizations that reduced manual
-								reporting time by 50%, improving datatransparency and enabling real time
-								decision making for leadership teams.
-							</li>
-
-						</ul>
-						</p>
-					</div>
-				</div>
-				<!--  Close the Ups DBA Section  -->
-				<!-- Now Start with Circle K Section  -->
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2008-2018</span>
-						<h2>Financial Retail Manager</h2>
-						<span class="position">Circle K/CSTBrands/Valero </span>
-						<p class="mt-4">Gas and Convenience Store operations. Multi-National company part of Couche-Tard
-							and Valero Retail operations.
-						<ul>
-							<li>Directed P&L operations for 8-location portfolio generating $12M+ annually, leading
-								budgeting,
-								forecasting, financial modeling, and cash controls while consistently ranking top 3
-								regionally
-								for sales performance.
-							</li>
-							<li>Built and coached teams of 15+ employees, implementing performance management systems
-								that reduced turnover by 75% and improved operational audit scores by 18% through
-								targeted development plans.
-							</li>
-							<li>Negotiated vendor contracts and implemented inventory control systems, reducing
-								shrinkage
-								by 20% ($180K annual savings) and improving working capital efficiency by 15%.
-							</li>
-							<li>Drove data-driven sales strategy through trend analysis, financial forecasting, and
-								product optimization, increasing inside sales by 10% YoY and generating
-								$1.2M in incremental revenue.
-							</li>
-
-						</ul>
-						</p>
-					</div>
-				</div>
-				<!-- Now Closed with Circle K experience Section -->
-				<!--Stand alone /div closes the whole class from  the begining-->
-			</div>
-			<br>
-			<br>
+            <div class="col-md-6">
+                <div class="resume-wrap ftco-animate">
+                    <span class="date">2008-2018</span>
+                    <h2>Financial Retail Manager</h2>
+                    <span class="position">Circle K/CSTBrands/Valero</span>
+                    <p class="mt-4">Gas and Convenience Store operations. Multi-National company part of Couche-Tard and Valero Retail operations.</p>
+                    <ul>
+                        <li>Directed P&L operations for 8-location portfolio generating $12M+ annually, leading budgeting, forecasting, financial modeling, and cash controls while consistently ranking top 3 regionally for sales performance.</li>
+                        <li>Built and coached teams of 15+ employees, implementing performance management systems that reduced turnover by 75% and improved operational audit scores by 18% through targeted development plans.</li>
+                        <li>Negotiated vendor contracts and implemented inventory control systems, reducing shrinkage by 20% ($180K annual savings) and improving working capital efficiency by 15%.</li>
+                        <li>Drove data-driven sales strategy through trend analysis, financial forecasting, and product optimization, increasing inside sales by 10% YoY and generating $1.2M in incremental revenue.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
+</section>
+-->
 
 			<div class="row">
 				<h1 class="big-4">Education</h1>
@@ -960,110 +1206,130 @@
 	</section>
 	<!-- added justify-content-center to center align the last two projects -->
 
-
-	<section class="ftco-section" id="project-section">
-		<div class="container">
-			<div class="row justify-content-center mb-5 pb-5">
-				<div class="col-md-7 heading-section text-center ftco-animate">
-					<!-- Disable the Header 1 -->
-					<!-- <h1 class="big big-2">Projects</h1> -->
-					<h2 class="mb-4">Projects</h2>
-					<p>Below are the Financial Statements Analysis, Modeling and Evaluations, Retail Sales Analysis in
-						Excel, Power BI and SQL.</p>
-				</div>
+<section class="ftco-section" id="project-section">
+	<div class="container">
+		<div class="row justify-content-center mb-5 pb-5">
+			<div class="col-md-7 heading-section text-center ftco-animate">
+				<h2 class="mb-4">Projects</h2>
+				<p>Below are the Financial Statements Analysis, Modeling and Evaluations, Retail Sales Analysis in
+					Excel, Power BI and SQL.</p>
 			</div>
-			<div class="row d-flex">
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry justify-content-end">
-						<a href="https://docs.google.com/spreadsheets/d/1674cnI6p7SpCOuEE7KYcxGkBDY1dWFCc/pubhtml?widget=true&amp;headers=false"
-							class="block-20 zoom-effect" style="background-image: url('images/OXY.png');"
-							target="_blank">
-						</a>
-						<div class="text mt-3 float-right d-block">
-
-							<h3 class="heading"><a
-									href="https://docs.google.com/spreadsheets/d/1674cnI6p7SpCOuEE7KYcxGkBDY1dWFCc/pubhtml?widget=true&amp;headers=false"
-									target="_blank">Excel Financial Modeling</a></h3>
-							<p style="margin-top:2.0 em;">Occidental Petrolium Financial Analysis and DCF Valuation</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry justify-content-end">
-						<a href="https://onedrive.live.com/embed?resid=9F16618DAFC82C0A%2193833&authkey=%21ALArU2bDkiiDWdw&em=2&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"
-							class="block-20 zoom-effect" style="background-image: url('images/Retail_Pic.png');"
-							target="_blank">
-						</a>
-						<div class="text mt-3 float-right d-block">
-
-							<h3 class="heading"><a
-									href="https://onedrive.live.com/embed?resid=9F16618DAFC82C0A%2193833&authkey=%21ALArU2bDkiiDWdw&em=2&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"
-									target="_blank">Retail Sales Analysis</a></h3>
-
-							<p style="margin-top:2.0 em;">Performed Sales anaysis by Category and Year over Year Change.
-							</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry">
-						<a href="https://app.powerbi.com/view?r=eyJrIjoiZmVlYWY0YjQtNWVkNy00YmNhLWEyNjAtZjhlZWYyOTE3MDI4IiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
-							class="block-20 zoom-effect"
-							style="background-image: url('images/Financial_Statement.png');" target="_blank">
-						</a>
-						<div class="text mt-3 float-right d-block">
-
-							<h3 class="heading"><a
-									href="https://app.powerbi.com/view?r=eyJrIjoiZmVlYWY0YjQtNWVkNy00YmNhLWEyNjAtZjhlZWYyOTE3MDI4IiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
-									target="_blank">Financial Statement (Power BI)</a></h3>
-							<p>Financial Statement from GL_Accounts using Database.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			<br>
-
-			<added justify-content-center to center align the last two projects>
-				<div class="row d-flex justify-content-center">
-					<div class="col-md-4 d-flex ftco-animate">
-						<div class="blog-entry justify-content-end">
-							<a href="https://1drv.ms/x/s!AgosyK-NYRafhewH_Q82TDiD8oHfvg?e=Ylrdvz"
-								class="block-20 zoom-effect"
-								style="background-image: url('images/UPS_FS_Analysis.jpg');" target="_blank">
-							</a>
-							<div class="text mt-3 float-right d-block">
-
-								<h3 class="heading"><a
-										href="https://1drv.ms/x/s!AgosyK-NYRafhewH_Q82TDiD8oHfvg?e=Ylrdvz"
-										target="_blank">Financial Feasibility for a New UPS Store Location</a></h3>
-								<p>This analysis provides a holistic view of the financial outlook for a new UPS Store
-									location, offering valuable insights into its profitability , investment
-									recoverability and financial stability.</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-4 d-flex ftco-animate">
-						<div class="blog-entry justify-content-end">
-							<a href="https://app.powerbi.com/view?r=eyJrIjoiMGQzYmQ3YTQtOTg2Mi00ODM2LWJhMGItN2Q4ZjkwMTU2M2JkIiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
-								class="block-20 zoom-effect"
-								style="background-image: url('images/Revenue_Recognition-DESKTOP-LMR3KLE.pdf_Page_1.jpg');"
-								target="_blank">
-							</a>
-							<div class="text mt-3 float-right d-block">
-
-								<h3 class="heading"><a
-										href="https://app.powerbi.com/view?r=eyJrIjoiMGQzYmQ3YTQtOTg2Mi00ODM2LWJhMGItN2Q4ZjkwMTU2M2JkIiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
-										target="_blank">Revenue Recognition Dashboard (Power BI)</a></h3>
-								<p>This dashboard offers a comprehensive view of revenue patterns, highlighting when and
-									how revenue is recognized over time. This interactive tools provides stakeholders
-									with insights into revenue streams and supports strategic decision-making by
-									visualiizing key financial data.</p>
-							</div>
-						</div>
-					</div>
-				</div>
 		</div>
-	</section>
+		
+		<!-- Single Row - Auto-wraps every 3 cards -->
+		<div class="row">
+			<!-- Project 1 -->
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://docs.google.com/spreadsheets/d/1674cnI6p7SpCOuEE7KYcxGkBDY1dWFCc/pubhtml?widget=true&amp;headers=false"
+						class="project-image" target="_blank">
+						<img src="images/OXY.png" alt="Excel Financial Modeling">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">Excel Financial Modeling</h3>
+						<p class="project-description">Occidental Petrolium Financial Analysis and DCF Valuation</p>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Project 2 -->
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://onedrive.live.com/embed?resid=9F16618DAFC82C0A%2193833&authkey=%21ALArU2bDkiiDWdw&em=2&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"
+						class="project-image" target="_blank">
+						<img src="images/Retail_Pic.png" alt="Retail Sales Analysis">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">Retail Sales Analysis</h3>
+						<p class="project-description">Performed Sales analysis by Category and Year over Year Change.</p>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Project 3 -->
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://app.powerbi.com/view?r=eyJrIjoiZmVlYWY0YjQtNWVkNy00YmNhLWEyNjAtZjhlZWYyOTE3MDI4IiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
+						class="project-image" target="_blank">
+						<img src="images/Financial_Statement.png" alt="Financial Statement">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">Financial Statement (Power BI)</h3>
+						<p class="project-description">Financial Statement from GL_Accounts using Database.</p>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Project 4 -->
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://1drv.ms/x/s!AgosyK-NYRafhewH_Q82TDiD8oHfvg?e=Ylrdvz"
+						class="project-image" target="_blank">
+						<img src="images/UPS_FS_Analysis.jpg" alt="UPS Store Financial Feasibility">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">Financial Feasibility for a New UPS Store Location</h3>
+						<p class="project-description">This analysis provides a holistic view of the financial outlook for a new UPS Store
+							location, offering valuable insights into its profitability, investment
+							recoverability and financial stability.</p>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Project 5 -->
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://app.powerbi.com/view?r=eyJrIjoiMGQzYmQ3YTQtOTg2Mi00ODM2LWJhMGItN2Q4ZjkwMTU2M2JkIiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
+						class="project-image" target="_blank">
+						<img src="images/Revenue_Recognition-DESKTOP-LMR3KLE.pdf_Page_1.jpg" alt="Revenue Recognition Dashboard">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">Revenue Recognition Dashboard (Power BI)</h3>
+						<p class="project-description">This dashboard offers a comprehensive view of revenue patterns, highlighting when and
+							how revenue is recognized over time. This interactive tool provides stakeholders
+							with insights into revenue streams and supports strategic decision-making by
+							visualizing key financial data.</p>
+					</div>
+				</div>
+			</div>
+			
+			
+			<div class="col-md-4 d-flex ftco-animate">
+				<div class="project-card">
+					<a href="https://app.powerbi.com/view?r=eyJrIjoiMTM0NTVjZTItYzY2Ny00ZmNmLWI3YzgtYTFkOWQyMTliZmI0IiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9"
+						class="project-image" target="_blank">
+						<img src="images/UPST_One.png" alt="Your New Dashboard">
+						<div class="project-overlay"></div>
+					</a>
+					<div class="project-content">
+						<h3 class="project-title">UPS Store Financial Feasibility & Scenario Analysis</h3>
+						<p class="project-description">Scenario-based financial modeling of a UPS Store’s income statement to evaluate profitability and downside risk.</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 d-flex ftco-animate">
+	<div class="project-card">
+		<a href="https://app.powerbi.com/view?r=eyJrIjoiZTJhMWY1NmMtNmVmNi00ZmZjLWE2YWYtOGJlOTg5ZjM1N2YxIiwidCI6ImQ1YWI2NWU1LTVlMGItNDM4OS04ZDcwLThhNDFmMDA1ZDg4NiIsImMiOjZ9" class="project-image" target="_blank">
+			<img src="images/Picture1.png" alt="Project Name">
+			<div class="project-overlay"></div>
+		</a>
+		<div class="project-content">
+			<h3 class="project-title">Fixed Asset Analysis</h3>
+			<p class="project-description">Analysis of fixed asset recognition and depreciation to measure effects on earnings and asset efficiency.</p>
+		</div>
+	</div>
+</div>
+			<!-- 🎉 Want to add Project 7? Just copy-paste another card here! -->
+			<!-- It will automatically wrap to a new row after every 3 cards -->
+			
+		</div>
+	</div>
+</section>
 	
 
 
